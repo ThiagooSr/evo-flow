@@ -1001,6 +1001,9 @@
     },
     "@typescript-eslint/no-unsafe-return": {
       "count": 1
+    },
+    "prettier/prettier": {
+      "count": 2
     }
   },
   "src/modules/processing/clickhouse/clickhouse.service.ts": {
@@ -1726,6 +1729,9 @@
     },
     "@typescript-eslint/require-await": {
       "count": 1
+    },
+    "prettier/prettier": {
+      "count": 11
     }
   },
   "src/modules/temporal/activities/journey-execution.activities.ts": {
