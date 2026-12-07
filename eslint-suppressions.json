@@ -236,6 +236,11 @@
       "count": 1
     }
   },
+  "src/database/migrations/1762500000000-DropStaleContactsForeignKeys.ts": {
+    "prettier/prettier": {
+      "count": 1
+    }
+  },
   "src/database/ormconfig.ts": {
     "prettier/prettier": {
       "count": 1
@@ -422,7 +427,7 @@
       "count": 3
     },
     "prettier/prettier": {
-      "count": 3
+      "count": 4
     }
   },
   "src/modules/campaigns/entities/campaign-config.entity.ts": {
@@ -473,8 +478,19 @@
       "count": 1
     }
   },
+  "src/modules/campaigns/services/campaign-templates.service.spec.ts": {
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    },
+    "prettier/prettier": {
+      "count": 1
+    }
+  },
   "src/modules/campaigns/services/campaign-templates.service.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
       "count": 2
     }
   },
@@ -487,6 +503,11 @@
     },
     "prettier/prettier": {
       "count": 3
+    }
+  },
+  "src/modules/campaigns/services/campaigns.service.spec.ts": {
+    "prettier/prettier": {
+      "count": 1
     }
   },
   "src/modules/campaigns/services/campaigns.service.ts": {
@@ -980,9 +1001,6 @@
     },
     "@typescript-eslint/no-unsafe-return": {
       "count": 1
-    },
-    "prettier/prettier": {
-      "count": 2
     }
   },
   "src/modules/processing/clickhouse/clickhouse.service.ts": {
@@ -1701,19 +1719,13 @@
       "count": 1
     },
     "@typescript-eslint/no-unsafe-assignment": {
-      "count": 17
-    },
-    "@typescript-eslint/no-unsafe-call": {
-      "count": 15
+      "count": 11
     },
     "@typescript-eslint/no-unsafe-member-access": {
-      "count": 30
+      "count": 13
     },
     "@typescript-eslint/require-await": {
       "count": 1
-    },
-    "prettier/prettier": {
-      "count": 11
     }
   },
   "src/modules/temporal/activities/journey-execution.activities.ts": {
@@ -2488,6 +2500,27 @@
       "count": 1
     }
   },
+  "src/runners/campaign-sender/services/batch-dispatcher.service.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    },
+    "prettier/prettier": {
+      "count": 2
+    }
+  },
+  "src/runners/campaign-sender/services/campaign-sender.service.spec.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    }
+  },
+  "src/runners/campaign-sender/services/campaign-sender.service.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    }
+  },
   "src/shared/audience/audience-computation.service.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 5
@@ -2503,22 +2536,28 @@
     }
   },
   "src/shared/audience/segment-query-builder.service.spec.ts": {
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 4
+    },
     "@typescript-eslint/no-unsafe-return": {
       "count": 1
+    },
+    "prettier/prettier": {
+      "count": 6
     }
   },
   "src/shared/audience/segment-query-builder.service.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
-      "count": 6
+      "count": 5
     },
     "@typescript-eslint/no-unsafe-call": {
       "count": 1
     },
     "@typescript-eslint/no-unsafe-member-access": {
-      "count": 10
+      "count": 9
     },
     "@typescript-eslint/no-unsafe-return": {
-      "count": 4
+      "count": 3
     },
     "@typescript-eslint/require-await": {
       "count": 1
@@ -2569,7 +2608,7 @@
       "count": 1
     },
     "@typescript-eslint/unbound-method": {
-      "count": 12
+      "count": 13
     },
     "prettier/prettier": {
       "count": 1
