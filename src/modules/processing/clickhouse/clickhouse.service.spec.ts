@@ -38,12 +38,7 @@ type ServiceInternals = {
   createJourneyTriggerQueue(databaseName: string): Promise<void>;
   query: jest.Mock;
   command: jest.Mock;
-  logger: {
-    log: jest.Mock;
-    warn: jest.Mock;
-    error: jest.Mock;
-    debug: jest.Mock;
-  };
+  logger: { log: jest.Mock; warn: jest.Mock; error: jest.Mock; debug: jest.Mock };
   config: { queueMode?: QueueMode; writeMode?: WriteMode };
 };
 
@@ -71,7 +66,7 @@ describe('ClickHouseService — journey-trigger broker guard (EVO-1893)', () => 
   describe('extractKafkaBrokers', () => {
     it('extracts the broker from a Kafka Engine DDL', () => {
       const ddl =
-        'CREATE TABLE evo_campaign.journey_trigger_kafka_queue (x String) ' +
+        "CREATE TABLE evo_campaign.journey_trigger_kafka_queue (x String) " +
         "ENGINE = Kafka('localhost:9092', 'journey-triggers', 'temporal-workers', 'JSONEachRow')";
       expect(internals.extractKafkaBrokers(ddl)).toBe('localhost:9092');
     });
