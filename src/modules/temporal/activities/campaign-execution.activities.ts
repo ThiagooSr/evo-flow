@@ -120,10 +120,7 @@ export interface CampaignExecutionActivities {
 
   updateExecutionProgress(input: UpdateExecutionProgressInput): Promise<void>;
 
-  markBatchAsProcessed(
-    campaignId: string,
-    batchNumber: number,
-  ): Promise<void>;
+  markBatchAsProcessed(campaignId: string, batchNumber: number): Promise<void>;
 }
 
 // ==================== Activity Implementations ====================
@@ -142,9 +139,7 @@ export async function computeCampaignAudience(
     const app = await getAppContext();
     const audienceService = app.get(AudienceComputationService);
 
-    const result = await audienceService.computeAudience(
-      input.campaignId,
-    );
+    const result = await audienceService.computeAudience(input.campaignId);
 
     log.info('Campaign audience computed successfully', {
       campaignId: input.campaignId,
@@ -232,7 +227,7 @@ export async function getCampaignBatch(
       .createQueryBuilder('cc')
       .select(['cc.id', 'cc.contactId'])
       .where('cc.campaignId = :campaignId', { campaignId: input.campaignId })
-      
+
       .andWhere('cc.batchSequence = :batchNumber', {
         batchNumber: input.batchNumber,
       })
@@ -277,13 +272,6 @@ export async function updateCampaignStatus(
   });
 
   try {
-    const app = await getAppContext();
-    const campaignsService = app.get(CampaignsService);
-    const dataSource = app.get(DataSource);
-
-    // Get campaign repository
-    const campaignRepo = dataSource.getRepository('Campaign');
-
     // Build update object
     const updates: any = {
       status: input.status,
@@ -297,12 +285,10 @@ export async function updateCampaignStatus(
       updates.sentPercentage = input.sentPercentage;
     }
 
-    // Update campaign
-    await campaignRepo.update(
-      {
-        id: input.campaignId,
-      },
-      updates,
+    // Same posture as updateExecutionProgress: with no tenant bound, the
+    // overlay refuses instead of updating zero rows on the global pool.
+    await runActivityInTenantDbContext(undefined, (manager) =>
+      manager.getRepository(Campaign).update({ id: input.campaignId }, updates),
     );
 
     log.info('Campaign status updated successfully', {
@@ -333,9 +319,7 @@ export async function getCampaignData(
     const app = await getAppContext();
     const campaignsService = app.get(CampaignsService);
 
-    const campaign = await campaignsService.findOne(
-      input.campaignId,
-    );
+    const campaign = await campaignsService.findOne(input.campaignId);
 
     return campaign;
   } catch (error) {
@@ -396,14 +380,24 @@ export async function updateExecutionProgress(
   try {
     const updates: Record<string, any> = {};
     if (input.status !== undefined) updates.status = input.status;
-    if (input.totalContacts !== undefined) updates.totalContacts = input.totalContacts;
-    if (input.processedContacts !== undefined) updates.processedContacts = input.processedContacts;
-    if (input.sentContacts !== undefined) updates.sentContacts = input.sentContacts;
-    if (input.failedContacts !== undefined) updates.failedContacts = input.failedContacts;
-    if (input.currentBatch !== undefined) updates.currentBatch = input.currentBatch;
-    if (input.totalBatches !== undefined) updates.totalBatches = input.totalBatches;
+    if (input.totalContacts !== undefined)
+      updates.totalContacts = input.totalContacts;
+    if (input.processedContacts !== undefined)
+      updates.processedContacts = input.processedContacts;
+    if (input.sentContacts !== undefined)
+      updates.sentContacts = input.sentContacts;
+    if (input.failedContacts !== undefined)
+      updates.failedContacts = input.failedContacts;
+    if (input.currentBatch !== undefined)
+      updates.currentBatch = input.currentBatch;
+    if (input.totalBatches !== undefined)
+      updates.totalBatches = input.totalBatches;
     if (input.lastError !== undefined) updates.lastError = input.lastError;
-    if (input.status === 'completed' || input.status === 'failed' || input.status === 'cancelled') {
+    if (
+      input.status === 'completed' ||
+      input.status === 'failed' ||
+      input.status === 'cancelled'
+    ) {
       updates.endedAt = new Date();
     }
 
